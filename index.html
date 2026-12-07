@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>TranslateGummy — Real-Time Dual-Dialogue Translation App for iOS</title>
+  <meta name="description" content="180° face-to-face mirrored split screen, private earphone audio split, peer-to-peer multi-person meetings, and 100% on-device offline AI translation." />
+  <link rel="alternate" hreflang="en" href="./" />
+  <link rel="alternate" hreflang="zh-Hant" href="zh-hant/" />
+  <link rel="alternate" hreflang="x-default" href="./" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006194'/%3E%3Cpath d='M8 12h10M13 9v3m-3 0c1 4 3.5 7 6.5 9M16 12c-1 3.5-3.5 6.5-7 8.5M18 23l3.5-9 3.5 9m-5.6-2.5h4.2' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    section[id] { scroll-margin-top: 5.5rem; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#89f5e7",
+            "surface": "#f8f9ff",
+            "on-tertiary-container": "#f4fffc",
+            "outline": "#707881",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface": "#0b1c30",
+            "primary-container": "#007bb9",
+            "on-error": "#ffffff",
+            "inverse-surface": "#213145",
+            "primary-fixed-dim": "#93ccff",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dce9ff",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#006398",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#ffb599",
+            "surface-container": "#e5eeff",
+            "secondary-fixed": "#ffdbce",
+            "surface-container-highest": "#d3e4fe",
+            "on-tertiary-fixed": "#00201d",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed": "#370e00",
+            "surface-dim": "#cbdbf5",
+            "primary": "#006194",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#3f4850",
+            "inverse-primary": "#93ccff",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-background": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#008378",
+            "on-primary-container": "#fdfcff",
+            "on-primary-fixed": "#001d31",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#fd651e",
+            "on-primary-fixed-variant": "#004b73",
+            "secondary": "#a73a00",
+            "primary-fixed": "#cce5ff",
+            "on-tertiary-fixed-variant": "#005049",
+            "on-secondary-container": "#571a00",
+            "on-primary": "#ffffff",
+            "tertiary": "#00685f",
+            "outline-variant": "#bfc7d2"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.5rem",
+            "split-gap": "0.75rem",
+            "mic-dock-height": "5.5rem",
+            "space-md": "1rem",
+            "space-2xl": "2.5rem",
+            "space-2xs": "0.25rem",
+            "gutter-mobile": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.75rem"
+          },
+          fontFamily: {
+            "transcription-stream": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "label-md": ["JetBrains Mono", "monospace"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "label-lg": ["JetBrains Mono", "monospace"]
+          },
+          fontSize: {
+            "transcription-stream": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-lg": ["18px", { lineHeight: "26px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-md": ["11px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-lg": ["13px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body id="top" class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+      <a class="flex items-center gap-space-sm group cursor-pointer" href="#top">
+        <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_2px_8px_-2px_rgba(0,97,148,0.3)] transition-transform group-hover:scale-105">
+          <span class="material-symbols-outlined text-[24px]">translate</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">TranslateGummy</span>
+          <span class="font-label-md text-label-md text-primary tracking-widest uppercase mt-0.5">Dual-Speech AI</span>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-space-xs p-1.5 bg-surface-container-low/70 rounded-xl backdrop-blur-md" aria-label="Primary">
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#core-features">Features</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#face-to-face">Face-to-Face</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#conference-mode">Meetings</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#offline-and-audio">Audio &amp; Offline</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#testimonials">Reviews</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#pricing-plans">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <a class="hidden sm:flex items-center gap-space-2xs px-space-sm py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="zh-hant/" hreflang="zh-Hant" aria-label="Switch to Traditional Chinese">
+          <span class="material-symbols-outlined text-[18px]">language</span>
+          <span>EN / 繁體中文</span>
+        </a>
+        <a class="inline-flex items-center gap-space-2xs px-space-md sm:px-space-lg py-space-xs bg-primary text-on-primary font-body-sm text-body-sm font-semibold rounded-xl shadow-[0_8px_20px_-2px_rgba(2,132,199,0.35)] hover:bg-primary-container hover:text-on-primary-container transition-all cursor-pointer" href="#download">
+          <span class="material-symbols-outlined text-[20px]">download</span>
+          <span class="hidden sm:inline">Download iOS App</span>
+          <span class="sm:hidden">Download</span>
+        </a>
+        <button id="mobile-menu-btn" class="xl:hidden w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-outline-variant/40 bg-surface-container-lowest/95 backdrop-blur-xl px-6 py-4 shadow-lg">
+      <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#core-features">Features</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#face-to-face">Face-to-Face</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#conference-mode">Meetings</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#offline-and-audio">Audio &amp; Offline</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#testimonials">Reviews</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#pricing-plans">Pricing</a>
+        <div class="my-2 border-t border-outline-variant/40"></div>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:bg-surface-container-low" href="privacy/">Privacy Policy</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:bg-surface-container-low" href="eula/">EULA</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-semibold text-primary hover:bg-surface-container-low flex items-center gap-2" href="zh-hant/" hreflang="zh-Hant">
+          <span class="material-symbols-outlined text-[18px]">language</span>
+          <span>切換至繁體中文</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-background min-h-screen">
+    <div class="flex flex-col w-full">
+      <!-- HERO SECTION -->
+      <section class="relative w-full overflow-hidden bg-gradient-to-b from-surface via-surface-container-low to-background pt-8 pb-20 lg:pt-14 lg:pb-32">
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+        <div class="pointer-events-none absolute top-1/3 -right-20 w-[420px] h-[420px] bg-secondary-container/10 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="flex items-center justify-center gap-space-xs mb-6">
+            <a href="#core-features" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high text-primary shadow-sm hover:bg-surface-container-highest transition-all cursor-pointer">
+              <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+              <span class="font-label-md text-label-md uppercase font-bold tracking-wider">NEW · ON-DEVICE DUAL-SPEECH NEURAL ENGINE</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="text-center max-w-4xl mx-auto mb-10">
+            <h1 class="font-headline-lg text-headline-lg lg:text-[54px] lg:leading-[64px] font-extrabold text-on-surface tracking-tight">
+              Set it on the table.<br class="hidden sm:inline" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">Speak naturally, face to face.</span>
+            </h1>
+            <p class="mt-5 font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto leading-relaxed">
+              180° mirrored split-screen • Private earphone audio split • 100% on-device offline neural translation.<br class="hidden sm:inline" />
+              Say goodbye to awkwardly passing your phone back and forth — converse across languages effortlessly.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div class="relative group">
+                <a class="inline-flex items-center gap-3 px-8 py-4 bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-2xl shadow-[0_12px_28px_-6px_rgba(0,97,148,0.4)] hover:bg-primary-container transition-all transform hover:-translate-y-0.5 cursor-pointer" href="#download">
+                  <span class="material-symbols-outlined text-[24px]">install_mobile</span>
+                  <span>Download on App Store (7-Day Free Trial)</span>
+                </a>
+                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 hidden group-hover:flex flex-col items-center bg-surface-container-lowest p-3 rounded-2xl shadow-xl z-30 w-44 transition-all">
+                  <div class="w-28 h-28 bg-surface-container p-2 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[80px] text-on-surface">qr_code_2</span>
+                  </div>
+                  <span class="font-label-md text-label-md text-on-surface-variant mt-2">Scan to download</span>
+                </div>
+              </div>
+
+              <button class="inline-flex items-center gap-2.5 px-6 py-4 bg-surface-container-high text-on-surface font-body-md text-body-md font-semibold rounded-2xl hover:bg-surface-container-highest transition-all shadow-sm" onclick="openDemoModal()" type="button">
+                <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                <span>Watch 60s Live Demo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto mt-6">
+            <div class="hidden lg:flex items-center gap-3 absolute top-16 -left-12 z-20 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.08)]">
+              <div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+                <span class="material-symbols-outlined text-[20px]">screen_rotation</span>
+              </div>
+              <div>
+                <div class="font-headline-md text-[14px] leading-tight font-bold text-on-surface">180° Mirrored Split View</div>
+                <div class="font-label-md text-label-md text-on-surface-variant">Instant reading without rotating</div>
+              </div>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-3 absolute bottom-24 -right-10 z-20 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.08)]">
+              <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+                <span class="material-symbols-outlined text-[20px]">touch_app</span>
+              </div>
+              <div>
+                <div class="font-headline-md text-[14px] leading-tight font-bold text-on-surface">Dual Oversized Thumb Pads</div>
+                <div class="font-label-md text-label-md text-on-surface-variant">High-contrast eyes-free control</div>
+              </div>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[360px] rounded-[42px] bg-gradient-to-b from-surface-variant to-surface-container-high p-3 shadow-[0_25px_60px_-15px_rgba(0,97,148,0.22)]">
+              <div class="relative overflow-hidden rounded-[32px] bg-[#f4f7fc] p-3.5 flex flex-col gap-2.5 text-left select-none">
+                <div class="flex items-center justify-between px-1 pb-0.5 text-[11px] font-semibold text-on-surface">
+                  <span>9:41</span>
+                  <div class="w-20 h-4 bg-on-surface rounded-full"></div>
+                  <span class="flex items-center gap-1 text-[10px]">5G · 100%</span>
+                </div>
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1 bg-surface-container-high/70 p-1 rounded-full text-[11px] font-semibold">
+                    <span class="px-2.5 py-1 rounded-full bg-white text-[#ea580c] shadow-sm flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">chat_bubble</span>Dialogue
+                    </span>
+                    <span class="px-2 py-1 text-on-surface-variant">Listen</span>
+                    <span class="px-2 py-1 text-on-surface-variant">Room</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-on-surface shadow-sm">12/12</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-orange-200/70">
+                  <div class="flex items-center justify-between gap-1 mb-2">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-[11px] font-semibold text-on-surface">US English ▾</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-[10px] font-semibold text-on-surface-variant">180° Flip</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#f97316] text-white text-[10px] font-bold">■ Stop</span>
+                    </div>
+                  </div>
+                  <div class="rounded-xl bg-[#fff8ef] border border-orange-200/80 p-3 min-h-[96px]">
+                    <div class="font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">EN-US</div>
+                    <p class="text-[15px] leading-snug font-bold text-on-surface m-0">
+                      Could you please tell me where the nearest metro station is?<span class="inline-block w-0.5 h-4 bg-[#f97316] ml-0.5 align-middle animate-pulse"></span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex justify-center -my-2 z-10">
+                  <span class="px-3 py-1 rounded-full bg-white shadow-md border border-outline-variant/40 text-[11px] font-semibold text-on-surface inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px] text-[#ea580c]">swap_horiz</span>Swap Languages
+                  </span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-sky-200/70">
+                  <div class="flex items-center justify-between gap-1 mb-2">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-[11px] font-semibold text-on-surface">JP Japanese</span>
+                    <span class="px-2.5 py-0.5 rounded-full border border-primary/40 text-primary text-[10px] font-semibold inline-flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">volume_up</span>Speak
+                    </span>
+                  </div>
+                  <div class="rounded-xl bg-[#f0f9ff] border border-sky-200/80 p-3">
+                    <p class="text-[15px] leading-snug font-semibold text-on-surface m-0">最寄りの地下鉄の駅はどこですか？</p>
+                    <div class="flex justify-end mt-2">
+                      <span class="px-3 py-1 rounded-full bg-primary text-white text-[10px] font-bold inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[12px]">send</span>Translate
+                      </span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex items-center justify-between text-[11px] text-on-surface-variant">
+                    <span class="flex items-center gap-1.5 font-medium"><span class="w-2 h-2 rounded-full bg-primary"></span>Auto-Speak (Auto-TTS)</span>
+                    <span class="w-8 h-4 rounded-full bg-primary inline-flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-white"></span></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-white rounded-xl px-3 py-1.5 text-[10px] text-on-surface-variant shadow-sm">
+                  <span class="font-mono font-bold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>REC 00:03</span>
+                  <span>← Slide Cancel ｜ ↑ Lock</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="rounded-2xl bg-[#fff3e6] border border-orange-300/80 p-3 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 rounded-full bg-[#ea580c] text-white flex items-center justify-center shadow-lg shadow-orange-500/30 mb-2">
+                      <span class="material-symbols-outlined text-[28px]">mic</span>
+                    </div>
+                    <div class="text-[12px] font-bold text-on-surface">English</div>
+                    <div class="text-[10px] font-medium text-[#c2410c]">Hold to Speak</div>
+                  </div>
+                  <div class="rounded-2xl bg-[#e6f5ff] border border-sky-300/80 p-3 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 rounded-full bg-[#0284c7] text-white flex items-center justify-center shadow-lg shadow-sky-500/30 mb-2">
+                      <span class="material-symbols-outlined text-[28px]">mic</span>
+                    </div>
+                    <div class="text-[12px] font-bold text-on-surface">Japanese</div>
+                    <div class="text-[10px] font-medium text-primary">Listening...</div>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl px-3 py-2 flex items-center justify-between shadow-sm">
+                  <span class="text-[11px] font-semibold text-on-surface flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary">auto_awesome</span>Hands-Free Auto-Detect
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-on-surface text-white text-[10px] font-semibold">Locked</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-primary">110+</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">Languages &amp; Dialects</span>
+            </div>
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-secondary">0.1s</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">On-Device Acoustic Latency</span>
+            </div>
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-tertiary">100%</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">Offline · Zero Cloud Tracking</span>
+            </div>
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <div class="flex items-center gap-1">
+                <span class="font-headline-lg text-headline-lg font-extrabold text-on-surface">4.9</span>
+                <span class="material-symbols-outlined text-[24px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">Loved by Travelers &amp; Teams</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURE 1: 180° Face-to-Face -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest" id="face-to-face">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed w-fit">
+                <span class="material-symbols-outlined text-[18px]">cached</span>
+                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">DUAL-VIEW MIRRORED SPLIT</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-on-surface">
+                No passing phones.<br class="hidden sm:inline" />Two clear perspectives at once.
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                End the awkward pauses of handing your phone back and forth. TranslateGummy splits the screen 50/50 and flips the opposite side 180°, so both speakers read naturally from across a café table or desk while keeping real eye contact.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
+                    <span class="material-symbols-outlined text-[18px]">radio_button_checked</span>
+                  </div>
+                  <h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Instant Color Cueing</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">High-contrast orange and cobalt blue zones make it effortless for anyone to know when to speak.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+                  </div>
+                  <h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Live Acoustic Feedback</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Responsive waveform pulses let you confirm voice capture at a glance without staring at the screen.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm font-semibold">
+                  <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                  <span>Portrait &amp; flat tabletop ergonomics</span>
+                </div>
+                <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm font-semibold">
+                  <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                  <span>Tactile Haptic confirmation</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[350px] rounded-[36px] bg-gradient-to-tr from-surface-container-highest to-surface-container p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.1)]">
+                <div class="overflow-hidden rounded-[28px] bg-[#f4f7fc] p-4 relative flex flex-col gap-3 select-none">
+                  <div class="flex justify-between items-center">
+                    <span class="font-label-md text-[10px] font-semibold text-on-surface-variant uppercase">50 / 50 Mirror Split</span>
+                    <div class="bg-white/95 px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                      <span class="font-label-md text-[10px] text-on-surface font-semibold">180° Mirror Active</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl bg-[#fff8ef] border-2 border-orange-200 p-4 rotate-180 text-left shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded-full bg-orange-100 text-[#c2410c] text-[10px] font-bold">JA Japanese</span>
+                      <span class="material-symbols-outlined text-[16px] text-[#ea580c]">volume_up</span>
+                    </div>
+                    <p class="text-[16px] font-bold text-on-surface leading-snug m-0">最寄りの地下鉄の駅はどこですか？</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1.5 m-0">Auto-rotated 180° for your partner</p>
+                  </div>
+
+                  <div class="flex items-center gap-2 py-1">
+                    <div class="h-px flex-1 bg-outline-variant/60"></div>
+                    <span class="px-3 py-1 rounded-full bg-white shadow-sm text-[11px] font-bold text-primary inline-flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[15px]">graphic_eq</span>Live Bilingual Sync
+                    </span>
+                    <div class="h-px flex-1 bg-outline-variant/60"></div>
+                  </div>
+
+                  <div class="rounded-2xl bg-[#f0f9ff] border-2 border-sky-200 p-4 text-left shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded-full bg-sky-100 text-primary text-[10px] font-bold">EN English (US)</span>
+                      <span class="material-symbols-outlined text-[16px] text-primary">volume_up</span>
+                    </div>
+                    <p class="text-[15px] font-bold text-on-surface leading-snug m-0">Where is the nearest metro station?</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1.5 m-0">Your upright bilingual view</p>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <div class="py-2.5 rounded-xl bg-[#ea580c] text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20">
+                      <span class="material-symbols-outlined text-[17px]">mic</span>Japanese
+                    </div>
+                    <div class="py-2.5 rounded-xl bg-[#0284c7] text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/20">
+                      <span class="material-symbols-outlined text-[17px]">mic</span>English
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURE 2: Conference Mode -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-low" id="conference-mode">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+              <div class="relative w-full max-w-[360px] rounded-[36px] bg-gradient-to-b from-primary-fixed to-surface-container p-2.5 shadow-[0_20px_50px_rgba(0,97,148,0.12)]">
+                <div class="overflow-hidden rounded-[28px] bg-[#f4f7fc] p-3.5 relative flex flex-col gap-2.5 select-none text-left">
+                  <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[18px] text-on-surface">chevron_left</span>
+                      <span class="text-[13px] font-bold text-on-surface">10/12 13:20 Meeting</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-tertiary text-[10px] font-bold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>4 Online
+                      </span>
+                      <span class="material-symbols-outlined text-[18px] text-on-surface-variant">qr_code_2</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 overflow-hidden">
+                    <span class="px-2 py-1 rounded-full bg-orange-50 border border-orange-300 text-[10px] font-bold text-[#c2410c] inline-flex items-center gap-1 shrink-0">
+                      <span class="w-4 h-4 rounded-full bg-[#ea580c] text-white text-[8px] flex items-center justify-center">SM</span>Sarah
+                    </span>
+                    <span class="px-2 py-1 rounded-full bg-white border border-sky-200 text-[10px] font-semibold text-on-surface inline-flex items-center gap-1 shrink-0">
+                      <span class="w-4 h-4 rounded-full bg-primary text-white text-[8px] flex items-center justify-center">AL</span>Alex (Host)
+                    </span>
+                    <span class="px-2 py-1 rounded-full bg-white border border-outline-variant/40 text-[10px] font-medium text-on-surface-variant inline-flex items-center gap-1 shrink-0">
+                      <span class="w-4 h-4 rounded-full bg-slate-200 text-on-surface text-[8px] flex items-center justify-center">KS</span>Kenji
+                    </span>
+                  </div>
+
+                  <div class="space-y-2.5 pl-3 border-l-2 border-primary-fixed ml-1.5">
+                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-outline-variant/30">
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-bold text-on-surface">Kenji Sato</span>
+                          <span class="px-1.5 py-0.5 rounded bg-surface-container text-[9px] font-semibold text-primary">JA</span>
+                        </div>
+                        <span class="text-[10px] text-on-surface-variant font-mono">14:28</span>
+                      </div>
+                      <p class="text-[12px] text-on-surface-variant leading-relaxed m-0">
+                        Our Tokyo user study showed 82% positive feedback on the new onboarding flow. Ready for engineering.
+                      </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-sky-200">
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-bold text-on-surface">Alex (You)</span>
+                          <span class="px-1.5 py-0.5 rounded bg-primary-fixed text-[9px] font-semibold text-primary">Host</span>
+                        </div>
+                        <span class="text-[10px] text-on-surface-variant font-mono">14:30</span>
+                      </div>
+                      <p class="text-[12px] text-on-surface leading-relaxed m-0">
+                        Great news! Before Q3 launch, let's confirm regional payment compatibility across markets.
+                      </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3 shadow-md border-2 border-orange-300">
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-bold text-on-surface">Sarah Miller</span>
+                          <span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-[#ea580c] text-[9px] font-bold">● Speaking</span>
+                        </div>
+                        <span class="text-[10px] font-semibold text-[#ea580c]">Live</span>
+                      </div>
+                      <p class="text-[12px] font-semibold text-on-surface leading-relaxed m-0">
+                        Agreed — let's align the APAC rollout milestones with the Q3 launch timeline...
+                      </p>
+                      <div class="mt-2 pt-1.5 border-t border-orange-100 flex items-center justify-between text-[10px]">
+                        <span class="text-[#ea580c] font-semibold flex items-center gap-1">
+                          <span class="material-symbols-outlined text-[13px]">graphic_eq</span>Streaming P2P...
+                        </span>
+                        <span class="font-mono text-on-surface-variant">DE → EN</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-1">
+                    <span class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">mic_off</span>
+                    </span>
+                    <div class="flex-1 py-2.5 rounded-full bg-primary text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-md">
+                      <span class="material-symbols-outlined text-[16px]">mic</span>Hold to Speak (EN)
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-[18px]">headphones</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-6 order-1 lg:order-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed w-fit">
+                <span class="material-symbols-outlined text-[18px]">hub</span>
+                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">PEER-TO-PEER GROUP MEETINGS</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-on-surface">
+                Multilingual meetings in seconds.<br class="hidden sm:inline" />Scan a QR code, read in your native tongue.
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Start a room for international team stand-ups or cross-border negotiations. Participants simply scan a QR code or enter a 4-digit PIN to read live subtitles and hear simultaneous interpretation in their own language.
+              </p>
+              <div class="space-y-4 mt-2">
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-md text-[18px] font-bold text-on-surface">2-Second QR Code Join</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">No account sign-ups or friend requests — scan a QR code or type the room PIN to join nearby sessions immediately.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[22px]">record_voice_over</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-md text-[18px] font-bold text-on-surface">Multi-Speaker Timeline &amp; Transcripts</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Every speaker is clearly labeled with timestamps in a clean, scrollable live feed ready to export after the meeting.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[22px]">lock_reset</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-md text-[18px] font-bold text-on-surface">Direct Peer-to-Peer Privacy</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Session data travels directly between participating devices over Local Network &amp; Bluetooth — never routed through or stored on our servers.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURE 3: Earphone Routing & Offline Neural Engine -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest" id="offline-and-audio">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed w-fit">
+                <span class="material-symbols-outlined text-[18px]">headphones</span>
+                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">EARPHONE SPLIT · OFFLINE AI ENGINE</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-on-surface">
+                Listen privately in your earbuds.<br class="hidden sm:inline" />Respond clearly over speaker.
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Put on your AirPods or Bluetooth earphones: when your partner speaks, translations whisper directly into your ear; when you reply, your iPhone plays the translated voice clearly aloud. Powered by 100% offline neural models that work on flights, subways, and mountain trails.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-tertiary flex items-center justify-center text-on-tertiary">
+                    <span class="material-symbols-outlined text-[18px]">offline_bolt</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">Offline Neural Engine (NPU)</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Download language packs once and translate completely offline — even in Airplane Mode.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">One-Tap Channel Routing</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Instantly toggle between Earphone Private Listen and Phone Speaker output for noisy streets or quiet offices.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface-container-high/60 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[20px]">earbuds</span>
+                  <span class="font-body-sm text-body-sm font-semibold text-on-surface">You: Private Earphone Audio</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px] hidden sm:inline">sync_alt</span>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">volume_up</span>
+                  <span class="font-body-sm text-body-sm font-semibold text-on-surface">Partner: Clear Phone Speaker</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[360px] rounded-[36px] bg-gradient-to-tr from-surface-variant to-primary-fixed-dim p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+                <div class="overflow-hidden rounded-[28px] bg-[#f4f7fc] p-3.5 relative flex flex-col gap-2.5 select-none text-left">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-[#ea580c] shadow-sm">Dialogue</span>
+                    <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-primary text-[11px] font-bold inline-flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[14px]">headphones</span>Earphone Mode
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-semibold text-on-surface-variant shadow-sm">Offline</span>
+                  </div>
+
+                  <div class="bg-white rounded-2xl p-3 border border-orange-200/70 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-bold text-on-surface flex items-center gap-1">
+                        IT Italian <span class="material-symbols-outlined text-[14px] text-[#ea580c]">smartphone</span>
+                      </span>
+                      <span class="text-[10px] font-semibold text-[#ea580c]">Phone Speaker</span>
+                    </div>
+                    <p class="text-[13px] font-bold text-on-surface m-0">Può consigliarmi il piatto tipico della casa?</p>
+                  </div>
+
+                  <div class="bg-white rounded-2xl p-3 border border-sky-200/70 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-bold text-on-surface flex items-center gap-1">
+                        EN English <span class="material-symbols-outlined text-[14px] text-primary">headphones</span>
+                      </span>
+                      <span class="text-[10px] font-semibold text-primary">Private Earphones</span>
+                    </div>
+                    <p class="text-[13px] font-bold text-on-surface m-0">Could you recommend the local house specialty?</p>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <div class="flex-1 px-2 py-2 rounded-xl bg-[#fff4e6] border border-orange-200 text-[#c2410c] text-[10px] font-bold flex items-center justify-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">smartphone</span>Guest: Speaker
+                    </div>
+                    <span class="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-on-surface-variant shrink-0">
+                      <span class="material-symbols-outlined text-[15px]">swap_horiz</span>
+                    </span>
+                    <div class="flex-1 px-2 py-2 rounded-xl bg-[#e6f5ff] border border-sky-200 text-primary text-[10px] font-bold flex items-center justify-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">headphones</span>You: Earphones
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="rounded-2xl bg-[#fff3e6] border border-orange-300/80 p-3 flex flex-col items-center text-center">
+                      <div class="relative w-14 h-14 rounded-full bg-[#ea580c] text-white flex items-center justify-center shadow-md mb-1.5">
+                        <span class="material-symbols-outlined text-[26px]">mic</span>
+                        <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-orange-100 border-2 border-white text-[#ea580c] flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[13px]">smartphone</span>
+                        </span>
+                      </div>
+                      <div class="text-[11px] font-bold text-on-surface">Italian (Speaker)</div>
+                    </div>
+                    <div class="rounded-2xl bg-[#e6f5ff] border border-sky-300/80 p-3 flex flex-col items-center text-center">
+                      <div class="relative w-14 h-14 rounded-full bg-[#0284c7] text-white flex items-center justify-center shadow-md mb-1.5">
+                        <span class="material-symbols-outlined text-[26px]">mic</span>
+                        <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-sky-100 border-2 border-white text-primary flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[13px]">headphones</span>
+                        </span>
+                      </div>
+                      <div class="text-[11px] font-bold text-on-surface">English (AirPods)</div>
+                    </div>
+                  </div>
+
+                  <div class="bg-inverse-surface px-3.5 py-2.5 rounded-xl flex items-center justify-between text-on-primary shadow-md mt-0.5">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed animate-pulse"></span>
+                      <span class="font-label-md text-[11px]">Offline Neural Engine Active</span>
+                    </div>
+                    <span class="font-label-md text-[11px] font-mono text-tertiary-fixed">LATENCY: 80ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENTO GRID -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-low" id="core-features">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-container-highest text-primary w-fit mx-auto mb-4">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span class="font-label-md text-label-md font-bold uppercase tracking-wider">BUILT FOR REAL CONVERSATIONS</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg lg:text-[40px] font-bold text-on-surface">
+              Why global travelers &amp; professionals<br />choose TranslateGummy
+            </h2>
+            <p class="mt-4 font-body-md text-body-md text-on-surface-variant">
+              More than a translator — thoughtfully crafted conversation ergonomics with uncompromising privacy.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+              <div class="max-w-md z-10">
+                <div class="w-12 h-12 rounded-2xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-4">
+                  <span class="material-symbols-outlined text-[24px]">speed</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Zero Cloud Queue: Instant Local Inference</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Speech recognition and neural translation run directly on your iPhone's silicon — eliminating cloud round-trips while keeping every spoken word completely private.
+                </p>
+              </div>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <div class="px-4 py-2 rounded-xl bg-surface-container-low font-label-md text-label-md font-semibold text-primary">
+                  On-Device Latency &lt; 100ms
+                </div>
+                <a href="privacy/" class="px-4 py-2 rounded-xl bg-surface-container-low font-label-md text-label-md font-semibold text-tertiary hover:bg-surface-container-high transition-colors">
+                  Read Privacy Architecture →
+                </a>
+              </div>
+              <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+                <svg fill="none" height="180" viewBox="0 0 280 180" width="280">
+                  <path class="text-primary" d="M0 90C40 30 80 150 120 90C160 30 200 150 240 90C260 60 270 75 280 90" stroke="currentColor" stroke-linecap="round" stroke-width="24"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-4">
+                  <span class="material-symbols-outlined text-[24px]">swipe_up</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Eyes-Free Gesture Control</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Hold to speak, swipe up to lock hands-free mode, swipe left to cancel — stay engaged with the person across from you.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-2 text-secondary font-label-lg text-label-lg font-bold">
+                <span>Hands-free auto-detect</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </div>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-4">
+                  <span class="material-symbols-outlined text-[24px]">bluetooth_audio</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Bluetooth Audio Optimization</h3>
+                <p class="mt-2 font-body-md text-body-sm text-on-surface-variant leading-relaxed">
+                  Tuned for AirPods and wireless headphones to isolate voices clearly in busy restaurants, stations, and airports.
+                </p>
+              </div>
+              <div class="mt-6 text-on-surface-variant font-label-md text-label-md">
+                Low-latency Bluetooth routing
+              </div>
+            </div>
+
+            <div class="md:col-span-2 p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-4">
+                  <span class="material-symbols-outlined text-[24px]">description</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Local Transcripts &amp; Full Data Control</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  All conversation logs stay strictly on your iPhone. Export bilingual transcripts whenever you need them, or delete individual entries or all history in one tap.
+                </p>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-label-md text-label-md font-semibold text-on-surface">Export .PDF</span>
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-label-md text-label-md font-semibold text-on-surface">Export .MD</span>
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-label-md text-label-md font-semibold text-on-surface">Export .SRT Subtitles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest" id="testimonials">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-headline-lg text-headline-lg lg:text-[40px] font-bold text-on-surface">
+              Trusted by travelers &amp; teams across 80+ countries
+            </h2>
+            <p class="mt-3 font-body-md text-body-md text-on-surface-variant">
+              Break language barriers without breaking the rhythm of real human connection.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-3xl bg-surface-container-low flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex text-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  "Negotiating hardware specs in Tokyo used to feel stiff passing a phone around. Placing TranslateGummy flat on the table with the 180° view doubled the flow of our meetings."
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3 pt-4">
+                <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-on-primary-fixed font-headline-md text-[14px]">AC</div>
+                <div>
+                  <div class="font-headline-md text-[15px] font-bold text-on-surface">Alex Chen</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant">Global Hardware Supply Chain Director</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-surface-container-low flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex text-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  "The earphone split mode is magic. Traveling solo across Italy, I hear translations privately in my AirPods while my iPhone speaks aloud to locals — even offline in the mountains."
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3 pt-4">
+                <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-on-secondary-fixed font-headline-md text-[14px]">CL</div>
+                <div>
+                  <div class="font-headline-md text-[15px] font-bold text-on-surface">Chloe Lin</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant">Travel Writer · 42 Countries</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-surface-container-low flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex text-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  "Peer-to-peer group translation transformed our international workshops. Guests from Korea, Germany, and the US scan one QR code and follow live subtitles in their own language."
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3 pt-4">
+                <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-on-tertiary-fixed font-headline-md text-[14px]">MH</div>
+                <div>
+                  <div class="font-headline-md text-[15px] font-bold text-on-surface">Dr. Marcus Huang</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant">International Biotech Symposium Chair</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEEDBACK SECTION -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container" id="feedback">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed w-fit mx-auto mb-3">
+              <span class="material-symbols-outlined text-[18px]">chat</span>
+              <span class="font-label-md text-label-md font-bold uppercase tracking-wider">WE LISTEN · DIRECT FEEDBACK</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg lg:text-[38px] font-bold text-on-surface tracking-tight">Questions or ideas? Drop us a note anytime</h2>
+            <p class="mt-3 font-body-md text-body-md text-on-surface-variant leading-relaxed">Whether it's a feature request, support question, or team inquiry, we'd love to hear from you.</p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-3xl p-8 lg:p-10 shadow-xl relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-2xl"></div>
+            <form class="relative z-10 flex flex-col gap-6" onsubmit="event.preventDefault(); document.getElementById('feedback-success-msg').classList.remove('hidden'); this.reset();">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block font-label-md text-label-md font-bold text-on-surface mb-2" for="fb-name">NAME</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">person</span>
+                    <input id="fb-name" class="w-full pl-11 pr-4 py-3 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="How should we address you?" required type="text" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md font-bold text-on-surface mb-2" for="fb-email">EMAIL</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">mail</span>
+                    <input id="fb-email" class="w-full pl-11 pr-4 py-3 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="example@domain.com" required type="email" />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span class="block font-label-md text-label-md font-bold text-on-surface mb-2">TOPIC</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input checked class="text-primary focus:ring-primary" name="category" type="radio" value="product" />
+                    <span>Product Feedback</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input class="text-primary focus:ring-primary" name="category" type="radio" value="feature" />
+                    <span>Feature Request</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input class="text-primary focus:ring-primary" name="category" type="radio" value="business" />
+                    <span>Team / Enterprise</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input class="text-primary focus:ring-primary" name="category" type="radio" value="other" />
+                    <span>Other</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md text-label-md font-bold text-on-surface mb-2" for="fb-message">MESSAGE</label>
+                <textarea id="fb-message" class="w-full p-4 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary min-h-[120px] resize-y" placeholder="Share your thoughts or questions — we typically reply within 24 hours..." required rows="4"></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+                  <span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+                  <span>We respect your privacy and never share your information</span>
+                </div>
+                <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-xl shadow-[0_8px_20px_-2px_rgba(0,97,148,0.35)] hover:bg-primary-container transition-all cursor-pointer" type="submit">
+                  <span class="material-symbols-outlined text-[20px]">send</span>
+                  <span>Send Message</span>
+                </button>
+              </div>
+              <div class="hidden p-4 rounded-xl bg-surface-container-high text-primary flex items-center gap-2 font-body-sm text-body-sm font-semibold" id="feedback-success-msg">
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                <span>Thank you! Your message has been received and we'll get back to you soon.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING PLANS -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-low" id="pricing-plans">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-headline-lg text-headline-lg lg:text-[40px] font-bold text-on-surface">
+              Simple, transparent plans for borderless speech
+            </h2>
+            <p class="mt-3 font-body-md text-body-md text-on-surface-variant">
+              Every subscription includes a 7-day free trial. Manage or cancel anytime via Apple App Store.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="font-headline-md text-[18px] font-bold text-on-surface">Weekly Travel Pass</div>
+                <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Ideal for vacations &amp; short trips</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="font-headline-lg text-[36px] font-extrabold text-on-surface">$4.99</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">/ week</span>
+                </div>
+                <ul class="mt-8 space-y-3 font-body-sm text-body-sm text-on-surface">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>Unlimited 180° face-to-face sessions</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>Private earphone split audio mode</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>Up to 5 offline language packs</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="w-full mt-8 py-3.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-md font-semibold transition-colors text-center block" href="#download">
+                Choose Weekly Pass
+              </a>
+            </div>
+
+            <div class="relative p-8 rounded-3xl bg-surface-container-lowest shadow-xl flex flex-col justify-between lg:scale-105 z-10">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold uppercase tracking-wider shadow-md whitespace-nowrap">
+                MOST POPULAR · 7-DAY FREE TRIAL
+              </div>
+              <div>
+                <div class="font-headline-md text-[18px] font-bold text-primary">Annual Pro</div>
+                <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Built for frequent travelers &amp; global teams</p>
+                <div class="mt-6 flex items-baseline gap-1 flex-wrap">
+                  <span class="font-headline-lg text-[38px] font-extrabold text-on-surface">$39.99</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">/ year ($3.33 / mo)</span>
+                </div>
+                <ul class="mt-8 space-y-3.5 font-body-sm text-body-sm text-on-surface">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span><strong>Everything in Weekly Pass</strong></span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span>Peer-to-peer group meetings (up to 30 people)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span>All 110+ offline neural language packs</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span>On-device meeting summaries &amp; exports</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="w-full mt-8 py-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-body-md font-bold shadow-[0_8px_20px_-2px_rgba(0,97,148,0.35)] transition-all text-center block" href="#download">
+                Start 7-Day Free Trial
+              </a>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="font-headline-md text-[18px] font-bold text-on-surface">Lifetime Pass</div>
+                <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Pay once, unlock forever</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="font-headline-lg text-[36px] font-extrabold text-on-surface">$89.99</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">/ lifetime</span>
+                </div>
+                <ul class="mt-8 space-y-3 font-body-sm text-body-sm text-on-surface">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>All Annual Pro features included permanently</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>Unlimited offline language pack updates</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>Early access to upcoming Beta features</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="w-full mt-8 py-3.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-md font-semibold transition-colors text-center block" href="#download">
+                Get Lifetime Access
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL DOWNLOAD CTA BANNER -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest relative overflow-hidden" id="download">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+          <div class="relative rounded-[36px] bg-gradient-to-br from-primary via-primary-container to-surface-tint p-10 lg:p-16 text-on-primary overflow-hidden shadow-2xl">
+            <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/20 blur-2xl"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 flex flex-col gap-4">
+                <span class="font-label-md text-label-md uppercase tracking-widest text-primary-fixed font-bold">
+                  GET STARTED IN SECONDS
+                </span>
+                <h2 class="font-headline-lg text-headline-lg lg:text-[44px] lg:leading-[52px] font-extrabold text-on-primary">
+                  Ready for natural conversations<br />in every language?
+                </h2>
+                <p class="font-body-md text-body-md text-primary-fixed max-w-xl">
+                  Download TranslateGummy for iOS and experience 180° face-to-face voice translation, private earphone split, and completely offline AI models.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 mt-4">
+                  <button class="inline-flex items-center gap-3 px-6 py-3.5 bg-on-primary text-primary font-body-md text-body-md font-bold rounded-2xl shadow-lg hover:bg-primary-fixed transition-colors" onclick="showStoreNotice()" type="button">
+                    <span class="material-symbols-outlined text-[24px]">phone_iphone</span>
+                    <span>Download on the App Store</span>
+                  </button>
+                  <button class="inline-flex items-center gap-2 px-6 py-3.5 bg-primary-container text-on-primary-container font-body-md text-body-md font-medium rounded-2xl opacity-90 cursor-default" type="button">
+                    <span class="material-symbols-outlined text-[20px]">android</span>
+                    <span>Google Play (Coming Soon)</span>
+                  </button>
+                </div>
+                <p id="store-notice" class="hidden text-body-sm text-primary-fixed/95 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl w-fit mt-1">
+                  The App Store link will go live upon launch. Leave your email in the feedback section above to be notified!
+                </p>
+              </div>
+
+              <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                <div class="bg-surface-container-lowest p-6 rounded-3xl shadow-xl flex flex-col items-center text-center text-on-surface">
+                  <div class="w-36 h-36 bg-surface-container-low rounded-2xl p-2 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[110px] text-primary">qr_code_2</span>
+                  </div>
+                  <span class="font-headline-md text-[14px] font-bold mt-3 text-on-surface">Scan to Install</span>
+                  <span class="font-label-md text-label-md text-on-surface-variant mt-0.5">Requires iOS 16.0+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo Video Modal -->
+      <div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/80 backdrop-blur-sm p-4" id="demo-modal" onclick="if (event.target === this) closeDemoModal()">
+        <div class="relative w-full max-w-3xl bg-surface-container-lowest rounded-3xl shadow-2xl p-6 overflow-hidden flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[24px]">play_circle</span>
+              <span class="font-headline-md text-headline-md font-bold text-on-surface">TranslateGummy 60-Second Live Demo</span>
+            </div>
+            <button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" onclick="closeDemoModal()" type="button" aria-label="Close demo modal">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div class="relative aspect-video rounded-2xl bg-surface-container-high overflow-hidden flex flex-col items-center justify-center gap-3 p-6 text-center">
+            <div class="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-2xl">
+              <span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+              Our live hands-on walkthrough video is coming soon. Explore the real app interface previews below in the meantime.
+            </p>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-on-surface-variant font-label-md text-label-md bg-surface-container-lowest/85 backdrop-blur-md px-4 py-2 rounded-xl">
+              <span>00:00 / 01:00</span>
+              <span>1080P · 4K Dual-Speech Walkthrough</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container-lowest shadow-[0_-1px_12px_rgba(0,0,0,0.02)] mt-space-2xl">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-space-2xl pb-space-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl">
+        <div class="lg:col-span-2 flex flex-col gap-space-md">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">translate</span>
+            </div>
+            <span class="font-headline-md text-headline-md font-bold text-on-surface">TranslateGummy</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+            Privacy-first voice translation built for face-to-face conversations — featuring 180° mirrored split view, earphone audio split, and offline neural AI.
+          </p>
+          <a href="privacy/" class="flex items-center gap-space-xs mt-space-2xs p-space-xs bg-surface-container-low hover:bg-surface-container-high rounded-xl w-fit transition-colors">
+            <span class="material-symbols-outlined text-tertiary text-[20px]">shield_lock</span>
+            <span class="font-label-md text-label-md text-tertiary font-semibold">100% On-Device · Zero Cloud Uploads</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg text-on-surface uppercase font-bold tracking-wider">Product</span>
+          <ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="#face-to-face">Face-to-Face Mode</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#conference-mode">Peer-to-Peer Meetings</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#offline-and-audio">Earphone Audio Split</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#core-features">Offline Neural Engine</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#pricing-plans">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg text-on-surface uppercase font-bold tracking-wider">Privacy &amp; Legal</span>
+          <ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="privacy/">Privacy Policy</a></li>
+            <li><a class="hover:text-primary transition-colors" href="eula/">End User License Agreement (EULA)</a></li>
+            <li><a class="hover:text-primary transition-colors" href="privacy/#permissions">Device Permissions</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#feedback">Support</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg text-on-surface uppercase font-bold tracking-wider">Get the App</span>
+          <div class="flex flex-col gap-space-xs">
+            <a class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-high rounded-xl hover:bg-surface-container-highest transition-colors text-left" href="#download">
+              <span class="material-symbols-outlined text-[24px] text-on-surface">phone_iphone</span>
+              <div>
+                <div class="font-label-md text-label-md text-on-surface-variant">Download on the</div>
+                <div class="font-body-sm text-body-sm font-bold text-on-surface">Apple App Store</div>
+              </div>
+            </a>
+            <div class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-low rounded-xl text-left opacity-75">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant">play_arrow</span>
+              <div>
+                <div class="font-label-md text-label-md text-on-surface-variant">Coming soon on</div>
+                <div class="font-body-sm text-body-sm font-bold text-on-surface-variant">Google Play Store</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-space-lg border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-space-md">
+        <p class="font-body-sm text-body-sm text-on-surface-variant">&copy; 2026 4MAudio. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+          <a class="flex items-center gap-space-2xs hover:text-on-surface transition-colors" href="zh-hant/" hreflang="zh-Hant">
+            <span class="material-symbols-outlined text-[16px]">public</span>
+            <span>繁體中文 (台灣)</span>
+          </a>
+          <a class="hover:text-on-surface transition-colors" href="privacy/">Privacy Policy</a>
+          <a class="hover:text-on-surface transition-colors" href="eula/">EULA</a>
+          <a class="hover:text-on-surface transition-colors" href="#feedback">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Feedback Button -->
+  <aside class="fixed bottom-6 right-6 z-40">
+    <a aria-label="Open feedback form" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-2xl hover:scale-105 hover:bg-primary-container transition-all duration-300 group relative" href="#feedback">
+      <span class="material-symbols-outlined text-[26px]">chat_bubble</span>
+      <span class="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-inverse-surface text-inverse-on-surface font-label-md text-label-md whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:inline-block">Send Feedback</span>
+      <span class="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary-container animate-pulse"></span>
+    </a>
+  </aside>
+
+  <script>
+    function openDemoModal() {
+      var modal = document.getElementById("demo-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+    function closeDemoModal() {
+      var modal = document.getElementById("demo-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+    function showStoreNotice() {
+      var notice = document.getElementById("store-notice");
+      if (notice) notice.classList.remove("hidden");
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeDemoModal();
+    });
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var menu = document.getElementById("mobile-menu");
+      if (!btn || !menu) return;
+      btn.addEventListener("click", function () {
+        var isHidden = menu.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isHidden));
+      });
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
