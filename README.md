@@ -8,7 +8,7 @@ Static website for **TranslateGummy** (iOS), hosting the landing page, Privacy P
 | :--- | :--- | :--- |
 | Landing Page | `/` | `/zh-hant/` |
 | Privacy Policy | `/privacy/` | `/zh-hant/privacy/` |
-| EULA | `/eula/` | `/zh-hant/eula/` |
+| EULA | Apple Standard EULA (`/eula/` redirects) | Apple Standard EULA (`/zh-hant/eula/` redirects) |
 
 Shared assets live in `/assets/` (`styles.css` and `site.js`). No build step or external dependencies are required.
 
