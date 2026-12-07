@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>TranslateGummy — 雙向即時對話翻譯 App</title>
+  <meta name="description" content="首創 180° 雙向鏡像螢幕、一人耳機獨立分流、100% 裝置端離線神經引擎。隨時隨地展開如同母語般的流暢跨國對談。" />
+  <link rel="alternate" hreflang="en" href="../" />
+  <link rel="alternate" hreflang="zh-Hant" href="./" />
+  <link rel="alternate" hreflang="x-default" href="../" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006194'/%3E%3Cpath d='M8 12h10M13 9v3m-3 0c1 4 3.5 7 6.5 9M16 12c-1 3.5-3.5 6.5-7 8.5M18 23l3.5-9 3.5 9m-5.6-2.5h4.2' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    section[id] { scroll-margin-top: 5.5rem; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#89f5e7",
+            "surface": "#f8f9ff",
+            "on-tertiary-container": "#f4fffc",
+            "outline": "#707881",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface": "#0b1c30",
+            "primary-container": "#007bb9",
+            "on-error": "#ffffff",
+            "inverse-surface": "#213145",
+            "primary-fixed-dim": "#93ccff",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dce9ff",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#006398",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#ffb599",
+            "surface-container": "#e5eeff",
+            "secondary-fixed": "#ffdbce",
+            "surface-container-highest": "#d3e4fe",
+            "on-tertiary-fixed": "#00201d",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed": "#370e00",
+            "surface-dim": "#cbdbf5",
+            "primary": "#006194",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#3f4850",
+            "inverse-primary": "#93ccff",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-background": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#008378",
+            "on-primary-container": "#fdfcff",
+            "on-primary-fixed": "#001d31",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "surface-variant": "#d3e4fe",
+            "secondary-container": "#fd651e",
+            "on-primary-fixed-variant": "#004b73",
+            "secondary": "#a73a00",
+            "primary-fixed": "#cce5ff",
+            "on-tertiary-fixed-variant": "#005049",
+            "on-secondary-container": "#571a00",
+            "on-primary": "#ffffff",
+            "tertiary": "#00685f",
+            "outline-variant": "#bfc7d2"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.5rem",
+            "split-gap": "0.75rem",
+            "mic-dock-height": "5.5rem",
+            "space-md": "1rem",
+            "space-2xl": "2.5rem",
+            "space-2xs": "0.25rem",
+            "gutter-mobile": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.75rem"
+          },
+          fontFamily: {
+            "transcription-stream": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "label-md": ["JetBrains Mono", "PingFang TC", "monospace"],
+            "headline-md": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "body-md": ["Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", "sans-serif"],
+            "label-lg": ["JetBrains Mono", "PingFang TC", "monospace"]
+          },
+          fontSize: {
+            "transcription-stream": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-lg": ["18px", { lineHeight: "26px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-md": ["11px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-lg": ["13px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body id="top" class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+      <a class="flex items-center gap-space-sm group cursor-pointer" href="#top">
+        <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_2px_8px_-2px_rgba(0,97,148,0.3)] transition-transform group-hover:scale-105">
+          <span class="material-symbols-outlined text-[24px]">translate</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">TranslateGummy</span>
+          <span class="font-label-md text-label-md text-primary tracking-widest uppercase mt-0.5">Dual-Speech AI</span>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-space-xs p-1.5 bg-surface-container-low/70 rounded-xl backdrop-blur-md" aria-label="主要導覽">
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#core-features">核心特色</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#face-to-face">雙人面對面</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#conference-mode">多人同傳會議</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#offline-and-audio">耳機分流與離線</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#testimonials">使用者推薦</a>
+        <a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all rounded-lg" href="#pricing-plans">方案定價</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <a class="hidden sm:flex items-center gap-space-2xs px-space-sm py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="../" hreflang="en" aria-label="切換至英文版">
+          <span class="material-symbols-outlined text-[18px]">language</span>
+          <span>繁體中文 / EN</span>
+        </a>
+        <a class="inline-flex items-center gap-space-2xs px-space-md sm:px-space-lg py-space-xs bg-primary text-on-primary font-body-sm text-body-sm font-semibold rounded-xl shadow-[0_8px_20px_-2px_rgba(2,132,199,0.35)] hover:bg-primary-container hover:text-on-primary-container transition-all cursor-pointer" href="#download">
+          <span class="material-symbols-outlined text-[20px]">download</span>
+          <span class="hidden sm:inline">免費下載 iOS App</span>
+          <span class="sm:hidden">下載 App</span>
+        </a>
+        <button id="mobile-menu-btn" class="xl:hidden w-10 h-10 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors" type="button" aria-label="開啟選單" aria-expanded="false">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-outline-variant/40 bg-surface-container-lowest/95 backdrop-blur-xl px-6 py-4 shadow-lg">
+      <nav class="flex flex-col gap-1" aria-label="行動版導覽">
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#core-features">核心特色</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#face-to-face">雙人面對面</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#conference-mode">多人同傳會議</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#offline-and-audio">耳機分流與離線</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#testimonials">使用者推薦</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface hover:bg-surface-container-low" href="#pricing-plans">方案定價</a>
+        <div class="my-2 border-t border-outline-variant/40"></div>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:bg-surface-container-low" href="privacy/">隱私權政策</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:bg-surface-container-low" href="eula/">使用者授權合約（EULA）</a>
+        <a class="px-3 py-2.5 rounded-lg text-body-sm font-semibold text-primary hover:bg-surface-container-low flex items-center gap-2" href="../" hreflang="en">
+          <span class="material-symbols-outlined text-[18px]">language</span>
+          <span>Switch to English</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-background min-h-screen">
+    <div class="flex flex-col w-full">
+      <!-- HERO SECTION -->
+      <section class="relative w-full overflow-hidden bg-gradient-to-b from-surface via-surface-container-low to-background pt-8 pb-20 lg:pt-14 lg:pb-32">
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+        <div class="pointer-events-none absolute top-1/3 -right-20 w-[420px] h-[420px] bg-secondary-container/10 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="flex items-center justify-center gap-space-xs mb-6">
+            <a href="#core-features" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high text-primary shadow-sm hover:bg-surface-container-highest transition-all cursor-pointer">
+              <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+              <span class="font-label-md text-label-md uppercase font-bold tracking-wider">全新發布 · 裝置端雙向神經引擎</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="text-center max-w-4xl mx-auto mb-10">
+            <h1 class="font-headline-lg text-headline-lg lg:text-[54px] lg:leading-[64px] font-extrabold text-on-surface tracking-tight">
+              擺在桌面，<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">面對面自然開口</span>
+            </h1>
+            <p class="mt-5 font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto leading-relaxed">
+              首創 180° 雙向鏡像螢幕 • 一人耳機獨立分流 • 100% 裝置端離線神經引擎。<br class="hidden sm:inline" />
+              徹底告別傳統「來回遞手機」的尷尬卡頓，隨時隨地展開如同母語般的流暢跨國對談。
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div class="relative group">
+                <a class="inline-flex items-center gap-3 px-8 py-4 bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-2xl shadow-[0_12px_28px_-6px_rgba(0,97,148,0.4)] hover:bg-primary-container transition-all transform hover:-translate-y-0.5 cursor-pointer" href="#download">
+                  <span class="material-symbols-outlined text-[24px]">install_mobile</span>
+                  <span>App Store 下載 (免費試用 7 天)</span>
+                </a>
+                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 hidden group-hover:flex flex-col items-center bg-surface-container-lowest p-3 rounded-2xl shadow-xl z-30 w-44 transition-all">
+                  <div class="w-28 h-28 bg-surface-container p-2 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[80px] text-on-surface">qr_code_2</span>
+                  </div>
+                  <span class="font-label-md text-label-md text-on-surface-variant mt-2">相機掃描立即下載</span>
+                </div>
+              </div>
+
+              <button class="inline-flex items-center gap-2.5 px-6 py-4 bg-surface-container-high text-on-surface font-body-md text-body-md font-semibold rounded-2xl hover:bg-surface-container-highest transition-all shadow-sm" onclick="openDemoModal()" type="button">
+                <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                <span>觀看 60 秒實機演示</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto mt-6">
+            <div class="hidden lg:flex items-center gap-3 absolute top-16 -left-12 z-20 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.08)]">
+              <div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+                <span class="material-symbols-outlined text-[20px]">screen_rotation</span>
+              </div>
+              <div>
+                <div class="font-headline-md text-[14px] leading-tight font-bold text-on-surface">180° 對向專利鏡像</div>
+                <div class="font-label-md text-label-md text-on-surface-variant">對方閱讀無需旋轉機身</div>
+              </div>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-3 absolute bottom-24 -right-10 z-20 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.08)]">
+              <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+                <span class="material-symbols-outlined text-[20px]">touch_app</span>
+              </div>
+              <div>
+                <div class="font-headline-md text-[14px] leading-tight font-bold text-on-surface">雙拇指超大觸控盤</div>
+                <div class="font-label-md text-label-md text-on-surface-variant">藍/橘高對比盲按不誤觸</div>
+              </div>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[360px] rounded-[42px] bg-gradient-to-b from-surface-variant to-surface-container-high p-3 shadow-[0_25px_60px_-15px_rgba(0,97,148,0.22)]">
+              <div class="relative overflow-hidden rounded-[32px] bg-[#f4f7fc] p-3.5 flex flex-col gap-2.5 text-left select-none">
+                <div class="flex items-center justify-between px-1 pb-0.5 text-[11px] font-semibold text-on-surface">
+                  <span>9:41</span>
+                  <div class="w-20 h-4 bg-on-surface rounded-full"></div>
+                  <span class="flex items-center gap-1 text-[10px]">5G · 100%</span>
+                </div>
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1 bg-surface-container-high/70 p-1 rounded-full text-[11px] font-semibold">
+                    <span class="px-2.5 py-1 rounded-full bg-white text-[#ea580c] shadow-sm flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">chat_bubble</span>對話模式
+                    </span>
+                    <span class="px-2 py-1 text-on-surface-variant">聽譯</span>
+                    <span class="px-2 py-1 text-on-surface-variant">廣播</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-on-surface shadow-sm">12/12</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-orange-200/70">
+                  <div class="flex items-center justify-between gap-1 mb-2">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-[11px] font-semibold text-on-surface">US 英語 (US) ▾</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-[10px] font-semibold text-on-surface-variant">180° 翻轉</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#f97316] text-white text-[10px] font-bold">■ 停止</span>
+                    </div>
+                  </div>
+                  <div class="rounded-xl bg-[#fff8ef] border border-orange-200/80 p-3 min-h-[96px]">
+                    <div class="font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">EN-US</div>
+                    <p class="text-[15px] leading-snug font-bold text-on-surface m-0">
+                      Could you please tell me where the nearest metro station is?<span class="inline-block w-0.5 h-4 bg-[#f97316] ml-0.5 align-middle animate-pulse"></span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex justify-center -my-2 z-10">
+                  <span class="px-3 py-1 rounded-full bg-white shadow-md border border-outline-variant/40 text-[11px] font-semibold text-on-surface inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px] text-[#ea580c]">swap_horiz</span>語言對調
+                  </span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-sky-200/70">
+                  <div class="flex items-center justify-between gap-1 mb-2">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-[11px] font-semibold text-on-surface">TW 中文 (繁體)</span>
+                    <span class="px-2.5 py-0.5 rounded-full border border-primary/40 text-primary text-[10px] font-semibold inline-flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">volume_up</span>朗讀
+                    </span>
+                  </div>
+                  <div class="rounded-xl bg-[#f0f9ff] border border-sky-200/80 p-3">
+                    <p class="text-[15px] leading-snug font-semibold text-on-surface m-0">請問最近的捷運站在哪裡？</p>
+                    <div class="flex justify-end mt-2">
+                      <span class="px-3 py-1 rounded-full bg-primary text-white text-[10px] font-bold inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[12px]">send</span>送出翻譯
+                      </span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex items-center justify-between text-[11px] text-on-surface-variant">
+                    <span class="flex items-center gap-1.5 font-medium"><span class="w-2 h-2 rounded-full bg-primary"></span>自動發音朗讀 (Auto-TTS)</span>
+                    <span class="w-8 h-4 rounded-full bg-primary inline-flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-white"></span></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-white rounded-xl px-3 py-1.5 text-[10px] text-on-surface-variant shadow-sm">
+                  <span class="font-mono font-bold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>REC 00:03</span>
+                  <span>← 滑動取消 ｜ ↑ 上滑鎖定</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="rounded-2xl bg-[#fff3e6] border border-orange-300/80 p-3 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 rounded-full bg-[#ea580c] text-white flex items-center justify-center shadow-lg shadow-orange-500/30 mb-2">
+                      <span class="material-symbols-outlined text-[28px]">mic</span>
+                    </div>
+                    <div class="text-[12px] font-bold text-on-surface">英語 (按住說話)</div>
+                    <div class="text-[10px] font-medium text-[#c2410c]">Hold for English</div>
+                  </div>
+                  <div class="rounded-2xl bg-[#e6f5ff] border border-sky-300/80 p-3 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 rounded-full bg-[#0284c7] text-white flex items-center justify-center shadow-lg shadow-sky-500/30 mb-2">
+                      <span class="material-symbols-outlined text-[28px]">mic</span>
+                    </div>
+                    <div class="text-[12px] font-bold text-on-surface">中文 (錄音中...)</div>
+                    <div class="text-[10px] font-medium text-primary">鬆開即傳送翻譯</div>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl px-3 py-2 flex items-center justify-between shadow-sm">
+                  <span class="text-[11px] font-semibold text-on-surface flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary">auto_awesome</span>雙向自動辨識
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-on-surface text-white text-[10px] font-semibold">已鎖定</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-primary">110+</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">支援全球語系與方言</span>
+            </div>
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-secondary">0.1s</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">極速端側聲學轉譯</span>
+            </div>
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <span class="font-headline-lg text-headline-lg font-extrabold text-tertiary">100%</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">離線運算 · 零雲端隱私上傳</span>
+            </div>
+            <div class="flex flex-col items-center justify-center p-5 bg-surface-container-lowest rounded-2xl shadow-sm text-center">
+              <div class="flex items-center gap-1">
+                <span class="font-headline-lg text-headline-lg font-extrabold text-on-surface">4.9</span>
+                <span class="material-symbols-outlined text-[24px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-1 font-medium">App Store 破萬五星好評</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURE 1: 180° Face-to-Face -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest" id="face-to-face">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-secondary-fixed text-on-secondary-fixed w-fit">
+                <span class="material-symbols-outlined text-[18px]">cached</span>
+                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">專利設計 · 雙向鏡像分割</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-on-surface">
+                免遞手機，平放桌面<br class="hidden sm:inline" />各看各的清晰視角
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                打破過去翻譯軟體「一人講完遞給下一人」的停頓尷尬。TranslateGummy 採用智慧 50/50 雙向對稱螢幕，對向者視角的對話紀錄自動 180° 翻轉呈現。雙方只需平放手機在咖啡廳或會議桌上，就能專注在彼此眼神交流。
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
+                    <span class="material-symbols-outlined text-[18px]">radio_button_checked</span>
+                  </div>
+                  <h3 class="font-headline-md text-headline-md font-semibold text-on-surface">雙色直覺辨識</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">高對比橘／藍底色，直覺指引彼此發言歸屬，長輩與外國商務夥伴也能 1 秒理解用法。</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+                  </div>
+                  <h3 class="font-headline-md text-headline-md font-semibold text-on-surface">雙向波紋實時律動</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">即時聲波視覺化回饋，無須緊盯語音辨識進度，抬頭對話也能掌握收音狀態。</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm font-semibold">
+                  <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                  <span>支援全螢幕橫向與縱向平放</span>
+                </div>
+                <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm font-semibold">
+                  <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                  <span>內建觸感震動回饋 (Haptics)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[350px] rounded-[36px] bg-gradient-to-tr from-surface-container-highest to-surface-container p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.1)] group">
+                <div class="overflow-hidden rounded-[28px] bg-[#f4f7fc] p-4 relative flex flex-col gap-3 select-none">
+                  <div class="flex justify-between items-center">
+                    <span class="font-label-md text-[10px] font-semibold text-on-surface-variant uppercase">50 / 50 Mirror Split</span>
+                    <div class="bg-white/95 px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                      <span class="font-label-md text-[10px] text-on-surface font-semibold">180° 對向翻轉中</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl bg-[#fff8ef] border-2 border-orange-200 p-4 rotate-180 text-left shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded-full bg-orange-100 text-[#c2410c] text-[10px] font-bold">JA 日本語</span>
+                      <span class="material-symbols-outlined text-[16px] text-[#ea580c]">volume_up</span>
+                    </div>
+                    <p class="text-[16px] font-bold text-on-surface leading-snug m-0">最寄りの地下鉄の駅はどこですか？</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1.5 m-0">對方視角自動 180° 轉正閱讀</p>
+                  </div>
+
+                  <div class="flex items-center gap-2 py-1">
+                    <div class="h-px flex-1 bg-outline-variant/60"></div>
+                    <span class="px-3 py-1 rounded-full bg-white shadow-sm text-[11px] font-bold text-primary inline-flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[15px]">graphic_eq</span>即時雙向同傳
+                    </span>
+                    <div class="h-px flex-1 bg-outline-variant/60"></div>
+                  </div>
+
+                  <div class="rounded-2xl bg-[#f0f9ff] border-2 border-sky-200 p-4 text-left shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded-full bg-sky-100 text-primary text-[10px] font-bold">TW 繁體中文</span>
+                      <span class="material-symbols-outlined text-[16px] text-primary">volume_up</span>
+                    </div>
+                    <p class="text-[16px] font-bold text-on-surface leading-snug m-0">請問最近的捷運站在哪裡？</p>
+                    <p class="text-[11px] text-on-surface-variant mt-1.5 m-0">我方視角即時顯示雙語對照</p>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <div class="py-2.5 rounded-xl bg-[#ea580c] text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20">
+                      <span class="material-symbols-outlined text-[17px]">mic</span>日本語
+                    </div>
+                    <div class="py-2.5 rounded-xl bg-[#0284c7] text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/20">
+                      <span class="material-symbols-outlined text-[17px]">mic</span>繁體中文
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURE 2: Conference Mode -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-low" id="conference-mode">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+              <div class="relative w-full max-w-[360px] rounded-[36px] bg-gradient-to-b from-primary-fixed to-surface-container p-2.5 shadow-[0_20px_50px_rgba(0,97,148,0.12)]">
+                <div class="overflow-hidden rounded-[28px] bg-[#f4f7fc] p-3.5 relative flex flex-col gap-2.5 select-none text-left">
+                  <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[18px] text-on-surface">chevron_left</span>
+                      <span class="text-[13px] font-bold text-on-surface">10/12 13:20 會議</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-tertiary text-[10px] font-bold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>4 在線
+                      </span>
+                      <span class="material-symbols-outlined text-[18px] text-on-surface-variant">qr_code_2</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 overflow-hidden">
+                    <span class="px-2 py-1 rounded-full bg-orange-50 border border-orange-300 text-[10px] font-bold text-[#c2410c] inline-flex items-center gap-1 shrink-0">
+                      <span class="w-4 h-4 rounded-full bg-[#ea580c] text-white text-[8px] flex items-center justify-center">SM</span>Sarah
+                    </span>
+                    <span class="px-2 py-1 rounded-full bg-white border border-sky-200 text-[10px] font-semibold text-on-surface inline-flex items-center gap-1 shrink-0">
+                      <span class="w-4 h-4 rounded-full bg-primary text-white text-[8px] flex items-center justify-center">AL</span>Alex (主持)
+                    </span>
+                    <span class="px-2 py-1 rounded-full bg-white border border-outline-variant/40 text-[10px] font-medium text-on-surface-variant inline-flex items-center gap-1 shrink-0">
+                      <span class="w-4 h-4 rounded-full bg-slate-200 text-on-surface text-[8px] flex items-center justify-center">KS</span>Kenji
+                    </span>
+                  </div>
+
+                  <div class="space-y-2.5 pl-3 border-l-2 border-primary-fixed ml-1.5">
+                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-outline-variant/30">
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-bold text-on-surface">Kenji Sato</span>
+                          <span class="px-1.5 py-0.5 rounded bg-surface-container text-[9px] font-semibold text-primary">日文</span>
+                        </div>
+                        <span class="text-[10px] text-on-surface-variant font-mono">14:28</span>
+                      </div>
+                      <p class="text-[12px] text-on-surface-variant leading-relaxed m-0">
+                        在東京的用戶調研中，新的引導流程獲得了 82% 正面回饋，團隊建議直接進入開發。
+                      </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-sky-200">
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-bold text-on-surface">Alex (我)</span>
+                          <span class="px-1.5 py-0.5 rounded bg-primary-fixed text-[9px] font-semibold text-primary">主持人</span>
+                        </div>
+                        <span class="text-[10px] text-on-surface-variant font-mono">14:30</span>
+                      </div>
+                      <p class="text-[12px] text-on-surface leading-relaxed m-0">
+                        太好了！在第三季發布之前，我們需要確保各區域的支付閘道完全相容。
+                      </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3 shadow-md border-2 border-orange-300">
+                      <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-bold text-on-surface">Sarah Miller</span>
+                          <span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-[#ea580c] text-[9px] font-bold">● 發言中</span>
+                        </div>
+                        <span class="text-[10px] font-semibold text-[#ea580c]">即時串流</span>
+                      </div>
+                      <p class="text-[12px] font-semibold text-on-surface leading-relaxed m-0">
+                        我完全同意 Alex 的看法。我們應該將亞太區產品藍圖與發布時程對齊...
+                      </p>
+                      <div class="mt-2 pt-1.5 border-t border-orange-100 flex items-center justify-between text-[10px]">
+                        <span class="text-[#ea580c] font-semibold flex items-center gap-1">
+                          <span class="material-symbols-outlined text-[13px]">graphic_eq</span>即時串流轉譯中...
+                        </span>
+                        <span class="font-mono text-on-surface-variant">EN → 繁中</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-1">
+                    <span class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">mic_off</span>
+                    </span>
+                    <div class="flex-1 py-2.5 rounded-full bg-primary text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-md">
+                      <span class="material-symbols-outlined text-[16px]">mic</span>按住發言 (中文)
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-[18px]">headphones</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-6 order-1 lg:order-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed w-fit">
+                <span class="material-symbols-outlined text-[18px]">hub</span>
+                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">多人連線同傳 · 會議專用</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-on-surface">
+                跨國會議零障礙，<br class="hidden sm:inline" />掃碼 2 秒入場・母語逐字聽譯
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                無論是 5 人的跨國專案例會，還是跨時區商務談判。建立會議後，合作夥伴只需用手機相機掃描 QR Code 或輸入 4 位數 PIN 碼，即可直接在各自裝置上聆聽或閱讀翻譯後的母語內容。
+              </p>
+              <div class="space-y-4 mt-2">
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-md text-[18px] font-bold text-on-surface">掃描 QR Code 快速入會</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">免註冊帳號、免加通訊軟體好友，現場合作夥伴掃碼或輸入 PIN 碼即可在 2 秒內無痛加入聽譯群組。</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[22px]">record_voice_over</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-md text-[18px] font-bold text-on-surface">多發言人聲紋智能追蹤辨識</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">獨立標記每一位發言者頭像與發言內容，逐字稿附帶時間軸，會議結束一鍵匯出雙語會議紀要。</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[22px]">lock_reset</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-md text-[18px] font-bold text-on-surface">點對點 P2P 傳輸加密架構</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">區域網路與近場藍牙直接通訊，未經第三方雲端伺服器轉發或儲存，嚴格杜絕機密商業外洩。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURE 3: Earphone Routing & Offline Neural Engine -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest" id="offline-and-audio">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed w-fit">
+                <span class="material-symbols-outlined text-[18px]">headphones</span>
+                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">耳機獨立分流 · 離線神經引擎</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-on-surface">
+                一人戴耳機私密聽譯，<br class="hidden sm:inline" />手機外放清晰回應
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                戴上 AirPods，外國對象說話時，翻譯語音僅在您的單耳中悄悄播放；而當您說話時，手機揚聲器會自動將翻譯外放給對方。無論身處高空飛機艙內、深山健行或海外地下鐵，100% 離線神經網路引擎隨時備戰。
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-tertiary flex items-center justify-center text-on-tertiary">
+                    <span class="material-symbols-outlined text-[18px]">offline_bolt</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">離線神經引擎 (NPU)</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">預載 20+ 主流語言離線包，直接調用 Apple 類神經網絡晶片，飛航模式下也能極速秒翻。</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">一鍵通道快速互換</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">「耳機專用 / 手機外放收音」一鍵瞬切，適應任何戶外嘈雜市集或安靜商務會客室。</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface-container-high/60 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[20px]">earbuds</span>
+                  <span class="font-body-sm text-body-sm font-semibold text-on-surface">我方：耳機私密聆聽譯文</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px] hidden sm:inline">sync_alt</span>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">volume_up</span>
+                  <span class="font-body-sm text-body-sm font-semibold text-on-surface">對方：手機喇叭清晰外放</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[360px] rounded-[36px] bg-gradient-to-tr from-surface-variant to-primary-fixed-dim p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+                <div class="overflow-hidden rounded-[28px] bg-[#f4f7fc] p-3.5 relative flex flex-col gap-2.5 select-none text-left">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-[#ea580c] shadow-sm">對話模式</span>
+                    <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-primary text-[11px] font-bold inline-flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[14px]">headphones</span>耳機模式
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-semibold text-on-surface-variant shadow-sm">離線包</span>
+                  </div>
+
+                  <div class="bg-white rounded-2xl p-3 border border-orange-200/70 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-bold text-on-surface flex items-center gap-1">
+                        US 英語 (US) <span class="material-symbols-outlined text-[14px] text-[#ea580c]">smartphone</span>
+                      </span>
+                      <span class="text-[10px] font-semibold text-[#ea580c]">手機收音 / 外放</span>
+                    </div>
+                    <p class="text-[13px] font-bold text-on-surface m-0">Could you please tell me where the nearest metro station is?</p>
+                  </div>
+
+                  <div class="bg-white rounded-2xl p-3 border border-sky-200/70 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-bold text-on-surface flex items-center gap-1">
+                        TW 中文 (繁體) <span class="material-symbols-outlined text-[14px] text-primary">headphones</span>
+                      </span>
+                      <span class="text-[10px] font-semibold text-primary">耳機私密播放</span>
+                    </div>
+                    <p class="text-[13px] font-bold text-on-surface m-0">請問最近的捷運站在哪裡？</p>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <div class="flex-1 px-2 py-2 rounded-xl bg-[#fff4e6] border border-orange-200 text-[#c2410c] text-[10px] font-bold flex items-center justify-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">smartphone</span>訪客端：手機外放
+                    </div>
+                    <span class="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-on-surface-variant shrink-0">
+                      <span class="material-symbols-outlined text-[15px]">swap_horiz</span>
+                    </span>
+                    <div class="flex-1 px-2 py-2 rounded-xl bg-[#e6f5ff] border border-sky-200 text-primary text-[10px] font-bold flex items-center justify-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">headphones</span>己方端：耳機專用
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="rounded-2xl bg-[#fff3e6] border border-orange-300/80 p-3 flex flex-col items-center text-center">
+                      <div class="relative w-14 h-14 rounded-full bg-[#ea580c] text-white flex items-center justify-center shadow-md mb-1.5">
+                        <span class="material-symbols-outlined text-[26px]">mic</span>
+                        <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-orange-100 border-2 border-white text-[#ea580c] flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[13px]">smartphone</span>
+                        </span>
+                      </div>
+                      <div class="text-[11px] font-bold text-on-surface">英語 (按住說話)</div>
+                    </div>
+                    <div class="rounded-2xl bg-[#e6f5ff] border border-sky-300/80 p-3 flex flex-col items-center text-center">
+                      <div class="relative w-14 h-14 rounded-full bg-[#0284c7] text-white flex items-center justify-center shadow-md mb-1.5">
+                        <span class="material-symbols-outlined text-[26px]">mic</span>
+                        <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-sky-100 border-2 border-white text-primary flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[13px]">headphones</span>
+                        </span>
+                      </div>
+                      <div class="text-[11px] font-bold text-on-surface">中文 (耳機收音)</div>
+                    </div>
+                  </div>
+
+                  <div class="bg-inverse-surface px-3.5 py-2.5 rounded-xl flex items-center justify-between text-on-primary shadow-md mt-0.5">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed animate-pulse"></span>
+                      <span class="font-label-md text-[11px]">離線神經引擎工作中</span>
+                    </div>
+                    <span class="font-label-md text-[11px] font-mono text-tertiary-fixed">LATENCY: 80ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENTO GRID: Why Choose TranslateGummy -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-low" id="core-features">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-container-highest text-primary w-fit mx-auto mb-4">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span class="font-label-md text-label-md font-bold uppercase tracking-wider">為真實溝通場景而生</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg lg:text-[40px] font-bold text-on-surface">
+              為什麼全球商務人士與旅人<br />一致選擇 TranslateGummy？
+            </h2>
+            <p class="mt-4 font-body-md text-body-md text-on-surface-variant">
+              不只是一個翻譯程式，而是重塑雙人對話人體工學的溝通新體驗。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+              <div class="max-w-md z-10">
+                <div class="w-12 h-12 rounded-2xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-4">
+                  <span class="material-symbols-outlined text-[24px]">speed</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">零雲端排隊延遲：極速本機神經推論</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  透過先進的端側量化神經網路，聲音一結束即完成辨識與雙向重組翻譯。無需將語音上傳至遠端伺服器排隊，速度比傳統雲端翻譯快 3 倍以上。
+                </p>
+              </div>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <div class="px-4 py-2 rounded-xl bg-surface-container-low font-label-md text-label-md font-semibold text-primary">
+                  端側延遲 &lt; 100ms
+                </div>
+                <a href="privacy/" class="px-4 py-2 rounded-xl bg-surface-container-low font-label-md text-label-md font-semibold text-tertiary hover:bg-surface-container-high transition-colors">
+                  隱私零上傳說明 →
+                </a>
+              </div>
+              <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+                <svg fill="none" height="180" viewBox="0 0 280 180" width="280">
+                  <path class="text-primary" d="M0 90C40 30 80 150 120 90C160 30 200 150 240 90C260 60 270 75 280 90" stroke="currentColor" stroke-linecap="round" stroke-width="24"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-4">
+                  <span class="material-symbols-outlined text-[24px]">swipe_up</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">極簡盲操手勢交互</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  按住發言、上滑鎖定連續收音、左滑立即取消。不用低頭盯按鈕，雙眼持續注視交談夥伴。
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-2 text-secondary font-label-lg text-label-lg font-bold">
+                <span>支援雙耳手勢連動</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </div>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-4">
+                  <span class="material-symbols-outlined text-[24px]">bluetooth_audio</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">藍牙與耳機聲學優化</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  適配 AirPods 與各類藍牙耳機波束成形麥克風，有效濾除餐廳餐盤碰撞與街道汽車引擎噪音。
+                </p>
+              </div>
+              <div class="mt-6 text-on-surface-variant font-label-md text-label-md">
+                支援超低延遲藍牙音訊
+              </div>
+            </div>
+
+            <div class="md:col-span-2 p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-4">
+                  <span class="material-symbols-outlined text-[24px]">description</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">本機對話存檔與一鍵匯出</h3>
+                <p class="mt-2 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  所有逐字稿與偏好設定均儲存於裝置本機，不經由外部雲端。會後支援一鍵匯出雙語對照文檔，隨時可於 App 內單筆刪除或全部清除。
+                </p>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-label-md text-label-md font-semibold text-on-surface">匯出 .PDF</span>
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-label-md text-label-md font-semibold text-on-surface">匯出 .MD</span>
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-label-md text-label-md font-semibold text-on-surface">匯出 .SRT 雙語字幕</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest" id="testimonials">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-headline-lg text-headline-lg lg:text-[40px] font-bold text-on-surface">
+              走過 80+ 國家的旅人與專業人士好評
+            </h2>
+            <p class="mt-3 font-body-md text-body-md text-on-surface-variant">
+              擺脫尷尬語言隔閡，重新感受真實交談的溫度。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-3xl bg-surface-container-low flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex text-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  「常需要在東京和日本供應商當面談規格。以前用傳統翻譯傳來傳去，氛圍很生硬。TranslateGummy 平放在桌上，對方看到倒過來的日文能直接理解，交談效率直接翻倍！」
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3 pt-4">
+                <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-on-primary-fixed font-headline-md text-[14px]">陳</div>
+                <div>
+                  <div class="font-headline-md text-[15px] font-bold text-on-surface">陳廷宇 Alex Chen</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant">跨國硬體供應鏈總監</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-surface-container-low flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex text-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  「耳機獨立分流功能簡直是神作。我在歐洲自由行時，外放聲音讓義大利店員聽，我戴著 AirPods 聽中文翻譯，完全沒有聽不懂的焦慮感，而且深山無網也能翻譯。」
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3 pt-4">
+                <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-on-secondary-fixed font-headline-md text-[14px]">林</div>
+                <div>
+                  <div class="font-headline-md text-[15px] font-bold text-on-surface">林依晴 Chloe Lin</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant">自由旅行作家 · 走過 42 國</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-surface-container-low flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex text-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  「多人同傳會議在近距離研討會中太強大了！讓現場來自韓、德、美的專家用 QR Code 入會，各自看自己語言的即時逐字聽譯，甚至還幫我們省下了高昂的口譯員費用。」
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3 pt-4">
+                <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-on-tertiary-fixed font-headline-md text-[14px]">黃</div>
+                <div>
+                  <div class="font-headline-md text-[15px] font-bold text-on-surface">Dr. Marcus Huang</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant">國際生醫研討會主辦主席</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEEDBACK SECTION -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container" id="feedback">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed w-fit mx-auto mb-3">
+              <span class="material-symbols-outlined text-[18px]">chat</span>
+              <span class="font-label-md text-label-md font-bold uppercase tracking-wider">雙向溝通 · 傾聽您的聲音</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg lg:text-[38px] font-bold text-on-surface tracking-tight">有任何問題或想法？隨時給我們留言</h2>
+            <p class="mt-3 font-body-md text-body-md text-on-surface-variant leading-relaxed">無論是產品建議、功能許願，或企業團體採購合作，我們都很樂意聆聽。</p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-3xl p-8 lg:p-10 shadow-xl relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-2xl"></div>
+            <form class="relative z-10 flex flex-col gap-6" onsubmit="event.preventDefault(); document.getElementById('feedback-success-msg').classList.remove('hidden'); this.reset();">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block font-label-md text-label-md font-bold text-on-surface mb-2" for="fb-name">姓名 / 稱呼</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">person</span>
+                    <input id="fb-name" class="w-full pl-11 pr-4 py-3 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="如何稱呼您？" required type="text" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md font-bold text-on-surface mb-2" for="fb-email">電子信箱</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">mail</span>
+                    <input id="fb-email" class="w-full pl-11 pr-4 py-3 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="example@domain.com" required type="email" />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span class="block font-label-md text-label-md font-bold text-on-surface mb-2">留言類別</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input checked class="text-primary focus:ring-primary" name="category" type="radio" value="product" />
+                    <span>產品建議</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input class="text-primary focus:ring-primary" name="category" type="radio" value="feature" />
+                    <span>功能許願</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input class="text-primary focus:ring-primary" name="category" type="radio" value="business" />
+                    <span>企業合作 / 團體採購</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface font-body-sm text-body-sm">
+                    <input class="text-primary focus:ring-primary" name="category" type="radio" value="other" />
+                    <span>其他問題</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block font-label-md text-label-md font-bold text-on-surface mb-2" for="fb-message">留言內容對話框</label>
+                <textarea id="fb-message" class="w-full p-4 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary min-h-[120px] resize-y" placeholder="請輸入您的想法或問題，我們會在 24 小時內回覆..." required rows="4"></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+                  <span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+                  <span>我們尊重您的隱私，絕不向第三方分享您的資訊</span>
+                </div>
+                <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-xl shadow-[0_8px_20px_-2px_rgba(0,97,148,0.35)] hover:bg-primary-container transition-all cursor-pointer" type="submit">
+                  <span class="material-symbols-outlined text-[20px]">send</span>
+                  <span>送出留言</span>
+                </button>
+              </div>
+              <div class="hidden p-4 rounded-xl bg-surface-container-high text-primary flex items-center gap-2 font-body-sm text-body-sm font-semibold" id="feedback-success-msg">
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                <span>感謝您的留言！我們已收到您的寶貴意見，將盡快與您聯繫。</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING PLANS -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-low" id="pricing-plans">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-headline-lg text-headline-lg lg:text-[40px] font-bold text-on-surface">
+              簡單透明的方案，解鎖無界溝通
+            </h2>
+            <p class="mt-3 font-body-md text-body-md text-on-surface-variant">
+              全方案皆享有 7 天免費試用期，隨時可於 App Store 輕鬆取消。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="font-headline-md text-[18px] font-bold text-on-surface">短期出差週卡</div>
+                <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">適合海外度假、短期會展</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="font-headline-lg text-[36px] font-extrabold text-on-surface">NT$ 150</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">/ 週</span>
+                </div>
+                <ul class="mt-8 space-y-3 font-body-sm text-body-sm text-on-surface">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>雙人 180° 鏡像對話無限次</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>耳機獨立單向分流模式</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>支援 5 組離線語言包</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="w-full mt-8 py-3.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-md font-semibold transition-colors text-center block" href="#download">
+                選擇週卡方案
+              </a>
+            </div>
+
+            <div class="relative p-8 rounded-3xl bg-surface-container-lowest shadow-xl flex flex-col justify-between lg:scale-105 z-10">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold uppercase tracking-wider shadow-md whitespace-nowrap">
+                最受歡迎 · 享有 7 天免費體驗
+              </div>
+              <div>
+                <div class="font-headline-md text-[18px] font-bold text-primary">年約尊享 Pro</div>
+                <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">專為頻繁商務跨國溝通量身打造</p>
+                <div class="mt-6 flex items-baseline gap-1 flex-wrap">
+                  <span class="font-headline-lg text-[38px] font-extrabold text-on-surface">NT$ 1,290</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">/ 年 (相當於每月 NT$ 107)</span>
+                </div>
+                <ul class="mt-8 space-y-3.5 font-body-sm text-body-sm text-on-surface">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span><strong>包含短期方案所有權益</strong></span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span>多人連線同傳會議模式 (最多 30 人)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span>全語系 110+ 語言離線神經引擎包下載</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                    <span>會議錄音檔本機 AI 重點摘要匯出</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="w-full mt-8 py-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-body-md font-bold shadow-[0_8px_20px_-2px_rgba(0,97,148,0.35)] transition-all text-center block" href="#download">
+                開始 7 天免費試用
+              </a>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="font-headline-md text-[18px] font-bold text-on-surface">終身授權買斷 Pass</div>
+                <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">一次購買，永久解鎖未來所有更新</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="font-headline-lg text-[36px] font-extrabold text-on-surface">NT$ 2,990</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">/ 終身</span>
+                </div>
+                <ul class="mt-8 space-y-3 font-body-sm text-body-sm text-on-surface">
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>享有 Pro 版本全部進階同傳功能</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>完整本機離線語言包永久使用</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                    <span>優先搶先體驗最新實驗功能 (Beta)</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="w-full mt-8 py-3.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-md font-semibold transition-colors text-center block" href="#download">
+                立即買斷終身版
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL DOWNLOAD CTA BANNER -->
+      <section class="w-full py-20 lg:py-28 bg-surface-container-lowest relative overflow-hidden" id="download">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+          <div class="relative rounded-[36px] bg-gradient-to-br from-primary via-primary-container to-surface-tint p-10 lg:p-16 text-on-primary overflow-hidden shadow-2xl">
+            <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/20 blur-2xl"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 flex flex-col gap-4">
+                <span class="font-label-md text-label-md uppercase tracking-widest text-primary-fixed font-bold">
+                  GET STARTED IN SECONDS
+                </span>
+                <h2 class="font-headline-lg text-headline-lg lg:text-[44px] lg:leading-[52px] font-extrabold text-on-primary">
+                  準備好在下次跨國碰面時，<br />感受最自然的對談體驗了嗎？
+                </h2>
+                <p class="font-body-md text-body-md text-primary-fixed max-w-xl">
+                  立即下載 TranslateGummy，享受平放桌面的 180° 對向雙語同傳。新用戶享有 7 天免費完整體驗，無痛開啟無界溝通。
+                </p>
+                <div class="flex flex-wrap items-center gap-4 mt-4">
+                  <button class="inline-flex items-center gap-3 px-6 py-3.5 bg-on-primary text-primary font-body-md text-body-md font-bold rounded-2xl shadow-lg hover:bg-primary-fixed transition-colors" onclick="showStoreNotice()" type="button">
+                    <span class="material-symbols-outlined text-[24px]">phone_iphone</span>
+                    <span>前往 App Store 免費安裝</span>
+                  </button>
+                  <button class="inline-flex items-center gap-2 px-6 py-3.5 bg-primary-container text-on-primary-container font-body-md text-body-md font-medium rounded-2xl opacity-90 cursor-default" type="button">
+                    <span class="material-symbols-outlined text-[20px]">android</span>
+                    <span>Google Play (即將登場)</span>
+                  </button>
+                </div>
+                <p id="store-notice" class="hidden text-body-sm text-primary-fixed/95 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl w-fit mt-1">
+                  App Store 正式下載連結將於審核上架後立即開放，歡迎先於上方留言區留下信箱取得上架通知。
+                </p>
+              </div>
+
+              <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                <div class="bg-surface-container-lowest p-6 rounded-3xl shadow-xl flex flex-col items-center text-center text-on-surface">
+                  <div class="w-36 h-36 bg-surface-container-low rounded-2xl p-2 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[110px] text-primary">qr_code_2</span>
+                  </div>
+                  <span class="font-headline-md text-[14px] font-bold mt-3 text-on-surface">手機掃描立即安裝</span>
+                  <span class="font-label-md text-label-md text-on-surface-variant mt-0.5">iOS 16.0+ 相容</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo Video Modal -->
+      <div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/80 backdrop-blur-sm p-4" id="demo-modal" onclick="if (event.target === this) closeDemoModal()">
+        <div class="relative w-full max-w-3xl bg-surface-container-lowest rounded-3xl shadow-2xl p-6 overflow-hidden flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[24px]">play_circle</span>
+              <span class="font-headline-md text-headline-md font-bold text-on-surface">TranslateGummy 60 秒實機功能演示</span>
+            </div>
+            <button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" onclick="closeDemoModal()" type="button" aria-label="關閉演示視窗">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div class="relative aspect-video rounded-2xl bg-surface-container-high overflow-hidden flex flex-col items-center justify-center gap-3 p-6 text-center">
+            <div class="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-2xl">
+              <span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+              實機演示影片準備中，即將上線。您可先向下瀏覽各項核心功能與 App 介面預覽。
+            </p>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-on-surface-variant font-label-md text-label-md bg-surface-container-lowest/85 backdrop-blur-md px-4 py-2 rounded-xl">
+              <span>00:00 / 01:00</span>
+              <span>1080P · 4K 實機雙向收音演示</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container-lowest shadow-[0_-1px_12px_rgba(0,0,0,0.02)] mt-space-2xl">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-space-2xl pb-space-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl">
+        <div class="lg:col-span-2 flex flex-col gap-space-md">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">translate</span>
+            </div>
+            <span class="font-headline-md text-headline-md font-bold text-on-surface">TranslateGummy</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+            專為面對面極致對話設計的智慧同聲傳譯工具。雙向 180° 對向專利介面、耳機雙聲道獨立分流，突破跨語言自然交談的所有疆界。
+          </p>
+          <a href="privacy/" class="flex items-center gap-space-xs mt-space-2xs p-space-xs bg-surface-container-low hover:bg-surface-container-high rounded-xl w-fit transition-colors">
+            <span class="material-symbols-outlined text-tertiary text-[20px]">shield_lock</span>
+            <span class="font-label-md text-label-md text-tertiary font-semibold">100% 裝置端端側運算 · 隱私零上傳</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg text-on-surface uppercase font-bold tracking-wider">產品與技術</span>
+          <ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="#face-to-face">雙人面對面模式</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#conference-mode">多人多語即時會議</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#offline-and-audio">雙耳藍牙立體分流</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#core-features">離線神經翻譯引擎</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#pricing-plans">方案定價</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg text-on-surface uppercase font-bold tracking-wider">隱私與法律</span>
+          <ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="privacy/">隱私權政策規範</a></li>
+            <li><a class="hover:text-primary transition-colors" href="eula/">使用者授權合約（EULA）</a></li>
+            <li><a class="hover:text-primary transition-colors" href="privacy/#permissions">裝置權限與端側處理</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#feedback">聯絡技術支援</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-lg text-label-lg text-on-surface uppercase font-bold tracking-wider">立即取得體驗</span>
+          <div class="flex flex-col gap-space-xs">
+            <a class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-high rounded-xl hover:bg-surface-container-highest transition-colors text-left" href="#download">
+              <span class="material-symbols-outlined text-[24px] text-on-surface">phone_iphone</span>
+              <div>
+                <div class="font-label-md text-label-md text-on-surface-variant">Download on the</div>
+                <div class="font-body-sm text-body-sm font-bold text-on-surface">Apple App Store</div>
+              </div>
+            </a>
+            <div class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-low rounded-xl text-left opacity-75">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant">play_arrow</span>
+              <div>
+                <div class="font-label-md text-label-md text-on-surface-variant">Coming soon on</div>
+                <div class="font-body-sm text-body-sm font-bold text-on-surface-variant">Google Play Store</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-space-lg border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-space-md">
+        <p class="font-body-sm text-body-sm text-on-surface-variant">&copy; 2026 4MAudio. 保留所有權利。</p>
+        <div class="flex flex-wrap items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+          <a class="flex items-center gap-space-2xs hover:text-on-surface transition-colors" href="../" hreflang="en">
+            <span class="material-symbols-outlined text-[16px]">public</span>
+            <span>English</span>
+          </a>
+          <a class="hover:text-on-surface transition-colors" href="privacy/">隱私權政策</a>
+          <a class="hover:text-on-surface transition-colors" href="eula/">EULA</a>
+          <a class="hover:text-on-surface transition-colors" href="#feedback">聯絡技術支援</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Feedback Button -->
+  <aside class="fixed bottom-6 right-6 z-40">
+    <a aria-label="開啟留言回饋" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-2xl hover:scale-105 hover:bg-primary-container transition-all duration-300 group relative" href="#feedback">
+      <span class="material-symbols-outlined text-[26px]">chat_bubble</span>
+      <span class="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-inverse-surface text-inverse-on-surface font-label-md text-label-md whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:inline-block">即時留言反饋</span>
+      <span class="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary-container animate-pulse"></span>
+    </a>
+  </aside>
+
+  <script>
+    function openDemoModal() {
+      var modal = document.getElementById("demo-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+    function closeDemoModal() {
+      var modal = document.getElementById("demo-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+    function showStoreNotice() {
+      var notice = document.getElementById("store-notice");
+      if (notice) notice.classList.remove("hidden");
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeDemoModal();
+    });
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var menu = document.getElementById("mobile-menu");
+      if (!btn || !menu) return;
+      btn.addEventListener("click", function () {
+        var isHidden = menu.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isHidden));
+      });
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
